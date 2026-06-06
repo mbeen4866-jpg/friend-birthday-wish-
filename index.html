@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Eti!</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fed6e3 0%, #a8edea 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Container Card */
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 40px 60px;
+            z-index: 10;
+            animation: popIn 1.5s ease-out;
+        }
+
+        /* Text Animations */
+        h1 {
+            font-size: 4rem;
+            color: #ff477e;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: glow 2s ease-in-out infinite alternate, bounce 1s infinite alternate;
+        }
+
+        h2 {
+            font-size: 5rem;
+            color: #ff195e;
+            margin: 10px 0 0 0;
+            font-weight: 800;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        /* Wish Message */
+        .wish {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            margin-top: 20px;
+            font-weight: 500;
+            animation: fadeIn 3s ease-in;
+        }
+
+        /* Keyframes Animations */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff477e, 0 0 30px #ff477e; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff85a2, 0 0 40px #ff85a2; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Balloon Animation Styling */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            bottom: -100px;
+            opacity: 0.85;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .balloon::after {
+            content: "▲";
+            color: inherit;
+            font-size: 10px;
+            position: absolute;
+            bottom: -8px;
+            left: 25px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; bottom: -100px; }
+            100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Card Content -->
+    <div class="card">
+        <h1>🎉 Happy Birthday 🎉</h1>
+        <h2>ETI</h2>
+        <p class="wish">Wishing you a day filled with love, laughter, and endless happiness! 🎂✨</p>
+    </div>
+
+    <!-- JavaScript for Generating Random Balloons -->
+    <script>
+        const colors = ['#ff477e', '#ff85a2', '#ff0a54', '#ff70a6', '#ff97b7', '#70d6ff', '#ffd166', '#06d6a0'];
+        
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            // Random styles for natural look
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            const randomLeft = Math.random() * 100; // Position from left
+            const randomSize = Math.random() * (70 - 40) + 40; // Random width
+            const randomDelay = Math.random() * 5; // Start delay
+            const randomDuration = Math.random() * (10 - 5) + 5; // Speed
+
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.color = randomColor; // For the balloon knot
+            balloon.style.left = randomLeft + 'vw';
+            balloon.style.width = randomSize + 'px';
+            balloon.style.height = (randomSize * 1.25) + 'px';
+            balloon.style.animationDelay = randomDelay + 's';
+            balloon.style.animationDuration = randomDuration + 's';
+
+            document.body.appendChild(balloon);
+
+            // Remove balloon after animation completes to avoid lagging
+            setTimeout(() => {
+                balloon.remove();
+            }, (randomDuration + randomDelay) * 1000);
+        }
+
+        // Generate balloons continuously
+        setInterval(createBalloon, 400);
+    </script>
+</body>
+</html>
